@@ -34,6 +34,10 @@ public class PlayerController : MonoBehaviour
 
     private AudioSource audioSource;
 
+    [Header("References")]
+    [SerializeField]
+    private GameManager gameManager;
+
     [Header("Death Event")]
     public UnityEvent onPlayerDeath;
 
@@ -107,6 +111,14 @@ public class PlayerController : MonoBehaviour
         if (transform.position.z < -10 && !perdu)
         {
             onPlayerDeath?.Invoke();
+        }
+    }
+
+    private void OnTriggerEnter(Collider other) {
+        if (other.gameObject.CompareTag("Harvestable"))
+        {
+            gameManager.AddMoney(other.gameObject.GetComponent<HarvestableComportement>().GetValue());
+            Destroy(other.gameObject);
         }
     }
 }
