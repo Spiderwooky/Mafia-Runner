@@ -870,6 +870,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6832993328766886518, guid: 479591c1d26ec6e48a08d9328e800aa2, type: 3}
   m_PrefabInstance: {fileID: 123827042}
   m_PrefabAsset: {fileID: 0}
+--- !u!82 &1033698475 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 6166126634950227966, guid: 479591c1d26ec6e48a08d9328e800aa2, type: 3}
+  m_PrefabInstance: {fileID: 123827042}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1386768490
 GameObject:
   m_ObjectHideFlags: 0
@@ -917,6 +922,8 @@ MonoBehaviour:
   player: {fileID: 1033698474}
   gameOverPanel: {fileID: 311427044}
   perdu: 0
+  deathSoundClip: {fileID: 8300000, guid: 9aaa4bef99d8fdc4996d3f8be7c4ff0c, type: 3}
+  audioSource: {fileID: 1033698475}
 --- !u!1 &1830997440
 GameObject:
   m_ObjectHideFlags: 0
