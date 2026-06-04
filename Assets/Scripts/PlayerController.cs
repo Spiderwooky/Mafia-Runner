@@ -24,11 +24,17 @@ public class PlayerController : MonoBehaviour
     private float time = 0.01f;
     private float timer = 0.0f;
 
+    [SerializeField]
+    private AudioClip jumpSoundClip;
+
+    private AudioSource audioSource;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -54,7 +60,10 @@ public class PlayerController : MonoBehaviour
         if (context.performed && controller.isGrounded)
         {
             Debug.Log("We are supposed to jump");
-            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);    
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);  
+
+            audioSource.clip = jumpSoundClip;
+            audioSource.Play();
         }
     }
 
