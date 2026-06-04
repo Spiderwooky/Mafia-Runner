@@ -156,13 +156,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 136759bb454c89a459b07e9a82ca492f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  desireWay: 1
   wayDistance: 2
   horizontalSmooth: 10
   jumpHeight: 2
   gravity: -16
-  desireWay: 1
   time: 0.01
   jumpSoundClip: {fileID: 8300000, guid: 0b2d893a4436f6f4fac6aecafbfc1c5f, type: 3}
+  deathSoundClip: {fileID: 8300000, guid: 9aaa4bef99d8fdc4996d3f8be7c4ff0c, type: 3}
+  onPlayerDeath:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3018711303220956212}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: OnDeath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: GameController, Assembly-CSharp
+        m_MethodName: ShowGameOverPanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1072216805807037354
 MonoBehaviour:
   m_ObjectHideFlags: 0

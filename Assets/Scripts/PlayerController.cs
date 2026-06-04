@@ -1,9 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-// ça fonctionne 
+using UnityEngine.Events;
 
 public class PlayerController : MonoBehaviour
 {
+    [Header("Movements Parameters")]
+    [SerializeField]
+    private int desireWay = 1;
     [SerializeField]
     private float wayDistance = 2f;
     [SerializeField]
@@ -13,21 +16,28 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private float gravity = -9.8f;
 
+    // Hiden
     private CharacterController controller;
     private Vector3 moveInput;
     private Vector3 velocity;
 
-    [SerializeField]
-    private int desireWay = 1;
-
+    [Header("Timer Parameters")]
     [SerializeField]
     private float time = 0.01f;
     private float timer = 0.0f;
 
+    [Header("Audio Parameters")]
     [SerializeField]
     private AudioClip jumpSoundClip;
+    [SerializeField]
+    private AudioClip deathSoundClip;
 
     private AudioSource audioSource;
+
+    [Header("Death Event")]
+    public UnityEvent onPlayerDeath;
+
+    private bool perdu = false;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -67,11 +77,21 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void OnDeath()
+    {
+        perdu = true;
+        audioSource.clip = deathSoundClip;
+        audioSource.Play();
+        Debug.Log("player Controller : Game Over");
+    }
+
     // Update is called once per frame
     void Update()
     {
+        // timer pour les inputs de mouvements horizontaux
         timer += Time.deltaTime;
 
+        // Application des mouvements horizontaux selon la voie desiré
         Vector3 move = new Vector3(moveInput.x, 0, moveInput.y);
         float targetX = (desireWay - 1) * wayDistance;
         float newX = Mathf.Lerp(transform.position.x, targetX, horizontalSmooth * Time.deltaTime);
@@ -79,7 +99,14 @@ public class PlayerController : MonoBehaviour
         
         controller.Move(move * Time.deltaTime);
 
+        // Application de la gravité sur le joueur
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
+
+        // Verification de défaite
+        if (transform.position.z < -10 && !perdu)
+        {
+            onPlayerDeath?.Invoke();
+        }
     }
 }
